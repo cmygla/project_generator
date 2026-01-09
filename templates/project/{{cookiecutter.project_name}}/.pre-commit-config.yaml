@@ -1,0 +1,31 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v3.2.0
+    hooks: [
+      { id: check-yaml },
+      { id: end-of-file-fixer },
+      { id: trailing-whitespace }
+    ]
+
+  - repo: local
+    hooks:
+      - id: ruff_format
+        name: ruff_format
+        types: [python]
+        entry: poetry run ruff format .
+        language: system
+        always_run: true
+
+      - id: ruff_lint
+        name: ruff_lint
+        entry: poetry run ruff check . --fix
+        types: [python]
+        language: system
+        always_run: true
+
+      - id: mypy_lint
+        name: mypy_lint
+        entry: poetry run mypy .
+        types: [ python ]
+        language: system
+        pass_filenames: false
