@@ -19,6 +19,7 @@ repos:
       - id: ruff_lint
         name: ruff_lint
         entry: poetry run ruff check . --fix
+        args: [--ignore, "F403,F405"]
         types: [python]
         language: system
         always_run: true
@@ -26,6 +27,7 @@ repos:
       - id: mypy_lint
         name: mypy_lint
         entry: poetry run mypy .
+        args: ["--exclude", "venv", "--exclude", ".venv"]
         types: [ python ]
         language: system
         pass_filenames: false

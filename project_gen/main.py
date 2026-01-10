@@ -1,3 +1,5 @@
+from project_gen.internal.generator import Generator
+from project_gen.internal.test_generator import TestsGenerator
 from project_gen.utils.download import (
     init,
 )
@@ -23,6 +25,8 @@ def setup_command(template: str | None) -> None:
 @cli.command("generate")
 def generate_command() -> None:
     generate()
+    Generator().generate()
+    TestsGenerator().generate()
 
 
 @cli.command("init")
