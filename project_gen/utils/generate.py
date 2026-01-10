@@ -3,6 +3,8 @@ import pathlib
 import shutil
 from pathlib import Path
 
+import toml
+
 from project_gen.utils.download import (
     get_venv_filepath,
     OPENAPI_FILE_NAME,
@@ -11,7 +13,7 @@ from .utils import run_command
 
 
 def generate_api(package_name: str, swagger_url: str, templates: str | None = None) -> None:
-    templates = templates or str(Path(__file__).parents[2] / "templates" / "python")
+    templates = templates or str(Path(__file__).parents[1] / "templates" / "python")
     command = ["java", "-jar", get_venv_filepath(OPENAPI_FILE_NAME), "generate", "-i", swagger_url, "-g", "python",
                "-o", package_name, "--library", "asyncio", "--package-name", f"{package_name}", "--skip-validate-spec"]
     if templates:
@@ -48,3 +50,15 @@ def move_files(package_name: str) -> None:
 
     shutil.move(f"{package_name}/{package_name}", f"clients/http/{package_name}")
     shutil.rmtree(package_name)
+
+
+def generate(templates: str | None = None) -> None:
+    with open('testproject.toml') as config_file:
+        config = toml.load(config_file)
+
+    for http_service in config["http"]:
+        package_name = http_service["service_name"].replace("-", "_")
+        swagger_url = http_service["swagger"]
+        generate_api(package_name=package_name, swagger_url=swagger_url, templates=templates)
+        move_files(package_name=package_name)
+        replace_imports_in_files(directory="clients/http", package_name=package_name)

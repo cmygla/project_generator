@@ -6,7 +6,6 @@ from cookiecutter.main import cookiecutter
 
 
 def run_command(command: list[str]) -> str:
-    print(' '.join(command))
     result = subprocess.run(args=command, text=True, capture_output=True)
     print(result.stdout)
     if result.returncode != 0:
@@ -36,24 +35,25 @@ def get_git_repository_info() -> str:
     return remote
 
 
-def create_project() -> None:
+def create_project(template: str | None = None) -> None:
+    template = template or str(Path(__file__).parents[1] / "templates" / "project")
     print("Creating project")
     check_git_repository()
     user_email, authors = get_git_user_info()
     remote = get_git_repository_info()
     print(f"{authors} <{user_email}>")
-    parent_dir = Path().cwd()
+    parent_dir = Path().cwd().parent
     extra_context = {
         "user_email": user_email,
         "authors": authors,
         "project_name": remote,
         "repository": remote, }
     cookiecutter(
-        template="C:/Git_projects/learning/cookiecutter_template",
-        no_input=True,
-        overwrite_if_exists=True,
-        output_dir=parent_dir,
-        extra_context=extra_context
+        template=template, no_input=True, overwrite_if_exists=True, output_dir=parent_dir, extra_context=extra_context
     )
     print("Project created")
 
+
+def setup(template: str | None = None) -> None:
+    check_git_repository()
+    create_project(template=template)
