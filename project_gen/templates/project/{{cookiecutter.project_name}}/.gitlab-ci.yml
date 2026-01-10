@@ -1,0 +1,6 @@
+include:
+  - project: 'cmyglabk/common-pipe'
+    file: '/qa/.common-qa-pipeline.yml'
+
+variables:
+  SWAGGER_URL: '' # укажи ссылку на swagger.json

@@ -1,0 +1,82 @@
+[tool.poetry]
+name = "{{cookiecutter.project_slug}}"
+version = "0.1.0"
+description = ""
+authors = {{cookiecutter.authors.split(",")|replace("'",'"')}}
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pip = "^25.3"
+setuptools = "^80.9.0"
+swagger-coverage = {url = "https://github.com/ValeriyMenshikov/swagger-coverage-py/archive/refs/heads/master.zip"}
+rootpath = "0.1.0"
+allure-pytest = "2.13.5"
+allure-python-commons = "2.13.5"
+annotated-types = "0.7.0"
+assertpy = "1.1"
+attrs = "25.1.0"
+certifi = "2024.12.14"
+charset-normalizer = "3.4.1"
+colorama = "0.4.6"
+distconfig3 = "1.0.1"
+environs = "14.1.0"
+exceptiongroup = "1.2.2"
+faker = "35.2.0"
+idna = "3.10"
+iniconfig = "2.0.0"
+marshmallow = "3.26.0"
+packaging = "24.2"
+pluggy = "1.5.0"
+pydantic = "2.10.5"
+pydantic-core = "2.27.2"
+pyhamcrest = "2.1.0"
+pytest = "8.3.4"
+pytest-telegram-notifier = "1.4.0"
+python-dateutil = "2.9.0.post0"
+python-dotenv = "1.0.1"
+pyyaml = "6.0.2"
+retrying = "1.3.4"
+six = "1.17.0"
+structlog = "24.4.0"
+toml = "0.10.2"
+tomli = "2.2.1"
+typing-extensions = "4.12.2"
+urllib3 = "2.5.0"
+vyper-config = "1.2.1"
+watchdog = "6.0.0"
+pytelegrambotapi = "^4.29.1"
+telebot = "^0.0.5"
+httpx = "^0.28.1"
+pytest-asyncio = "^1.3.0"
+curlify2 = "^2.0.0"
+
+
+[tool.poetry.group.lint.dependencies]
+ruff = "^0.14.9"
+mypy = "^1.19.1"
+types-requests = "^2.32.4.20250913"
+
+[tool.ruff]
+line-length = 120
+extend-exclude= []
+
+[tool.mypy]
+explicit_package_bases = true
+ignore_missing_imports = true
+follow_imports = "silent"  # not happy about this one, but afaik mypy doesn't allow to exclude some packages from "follow_imports"
+check_untyped_defs = true
+scripts_are_modules = true
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+addopts = """
+    --telegram-notifier
+    --telegram-notifier-config-file=telegram-notifier-config.ini
+    --alluredir=../allure-results
+    """
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
